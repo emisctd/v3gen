@@ -25,28 +25,28 @@ $pageTitle = 'Dashboard';
 include 'includes/header.php';
 ?>
 
-<div class="page-header mb-4 d-flex justify-content-between align-items-start flex-wrap gap-2">
+<div class="page-header mb-3 d-flex justify-content-between align-items-start flex-wrap gap-2">
   <div>
     <h4 class="fw-bold mb-0"><i class="bi bi-speedometer2 me-2 text-primary"></i>Dashboard</h4>
     <small class="text-muted">Week <?= $week ?>, <?= $year ?></small>
   </div>
-  <span class="badge bg-secondary py-2 px-3">
+  <span class="badge bg-secondary py-2 px-2">
     <i class="bi bi-calendar-event me-1"></i><?= date('d M Y') ?>
   </span>
 </div>
 
-<!-- Stats -->
-<div class="row g-3 mb-4">
-  <div class="col-sm-6 col-xl-3">
+<!-- Stat cards: 2-col on mobile, 4-col on lg -->
+<div class="row g-2 g-md-3 mb-3 mb-md-4">
+  <div class="col-6 col-lg-3">
     <div class="stat-card">
       <div class="stat-icon bg-primary-subtle text-primary"><i class="bi bi-people-fill"></i></div>
       <div>
         <div class="stat-value"><?= $total_members ?></div>
-        <div class="stat-label">Total Members</div>
+        <div class="stat-label">Members</div>
       </div>
     </div>
   </div>
-  <div class="col-sm-6 col-xl-3">
+  <div class="col-6 col-lg-3">
     <div class="stat-card">
       <div class="stat-icon bg-warning-subtle text-warning"><i class="bi bi-star-fill"></i></div>
       <div>
@@ -55,48 +55,49 @@ include 'includes/header.php';
       </div>
     </div>
   </div>
-  <div class="col-sm-6 col-xl-3">
+  <div class="col-6 col-lg-3">
     <div class="stat-card">
       <div class="stat-icon bg-success-subtle text-success"><i class="bi bi-cash-stack"></i></div>
       <div>
         <div class="stat-value"><?= $total_payments ?></div>
-        <div class="stat-label">Total Pembayaran</div>
+        <div class="stat-label">Pembayaran</div>
       </div>
     </div>
   </div>
-  <div class="col-sm-6 col-xl-3">
+  <div class="col-6 col-lg-3">
     <div class="stat-card <?= $unpaid_this_week > 0 ? 'stat-card-danger' : '' ?>">
       <div class="stat-icon <?= $unpaid_this_week > 0 ? 'bg-danger-subtle text-danger' : 'bg-success-subtle text-success' ?>">
         <i class="bi bi-calendar-x"></i>
       </div>
       <div>
         <div class="stat-value <?= $unpaid_this_week > 0 ? 'text-danger' : '' ?>"><?= $unpaid_this_week ?></div>
-        <div class="stat-label">Belum Bayar Minggu Ini</div>
+        <div class="stat-label">Belum Bayar</div>
       </div>
     </div>
   </div>
 </div>
 
 <?php if ($total_outstanding > 0): ?>
-<div class="alert alert-warning border-0 shadow-sm d-flex align-items-center gap-3 mb-4">
+<div class="alert alert-warning border-0 shadow-sm d-flex align-items-start align-items-sm-center gap-3 mb-3 mb-md-4 flex-column flex-sm-row">
   <i class="bi bi-exclamation-triangle-fill fs-4 flex-shrink-0"></i>
   <div class="flex-grow-1">
-    <strong>Tunggakan XCTD</strong> — Total outstanding:
-    <strong><?= format_idr($total_outstanding) ?></strong>
+    <strong>Tunggakan XCTD</strong><br class="d-sm-none">
+    Total outstanding: <strong><?= format_idr($total_outstanding) ?></strong>
   </div>
-  <a href="/payments_weekly.php" class="btn btn-warning btn-sm text-nowrap">
+  <a href="/payments_weekly.php" class="btn btn-warning btn-sm text-nowrap w-100 w-sm-auto" style="max-width:140px">
     <i class="bi bi-arrow-right-circle me-1"></i>Kelola
   </a>
 </div>
 <?php endif; ?>
 
 <div class="row g-3">
-  <div class="col-md-6">
+  <!-- Quick Actions -->
+  <div class="col-12 col-md-6">
     <div class="card border-0 shadow-sm h-100">
-      <div class="card-header border-0 bg-transparent fw-semibold py-3">
+      <div class="card-header fw-semibold">
         <i class="bi bi-lightning-fill text-primary me-2"></i>Quick Actions
       </div>
-      <div class="card-body d-flex flex-column gap-2 pt-0">
+      <div class="card-body d-flex flex-column gap-2 pt-3">
         <?php if (is_admin()): ?>
           <a href="/members_create.php" class="btn btn-outline-primary text-start">
             <i class="bi bi-person-plus-fill me-2"></i>Tambah Member Baru
@@ -122,15 +123,16 @@ include 'includes/header.php';
     </div>
   </div>
 
-  <div class="col-md-6">
+  <!-- Info Sistem -->
+  <div class="col-12 col-md-6">
     <div class="card border-0 shadow-sm h-100">
-      <div class="card-header border-0 bg-transparent fw-semibold py-3">
+      <div class="card-header fw-semibold">
         <i class="bi bi-info-circle-fill text-info me-2"></i>Info Sistem
       </div>
-      <div class="card-body pt-0">
+      <div class="card-body pt-3">
         <table class="table table-sm table-borderless mb-0">
           <tr>
-            <td class="text-muted">Role</td>
+            <td class="text-muted" style="width:45%">Role</td>
             <td>
               <span class="badge <?= is_admin() ? 'bg-danger' : 'bg-secondary' ?>">
                 <?= h($_SESSION['role']) ?>
@@ -139,15 +141,15 @@ include 'includes/header.php';
           </tr>
           <tr>
             <td class="text-muted">Username</td>
-            <td><code><?= h($_SESSION['username']) ?></code></td>
+            <td><code class="small"><?= h($_SESSION['username']) ?></code></td>
           </tr>
           <tr>
             <td class="text-muted">ISO Week</td>
-            <td>Week <?= $week ?> / <?= $year ?></td>
+            <td class="small">Week <?= $week ?> / <?= $year ?></td>
           </tr>
           <tr>
             <td class="text-muted">Kewajiban XCTD</td>
-            <td><strong class="text-warning">IDR. 200.000 / minggu</strong></td>
+            <td class="fw-bold text-xctd small">IDR. 200.000/minggu</td>
           </tr>
           <tr>
             <td class="text-muted">Split XCTD</td>
@@ -155,8 +157,8 @@ include 'includes/header.php';
           </tr>
         </table>
         <?php if (!is_admin()): ?>
-          <div class="alert alert-secondary border-0 mt-3 mb-0 small">
-            <i class="bi bi-lock-fill me-1"></i>Mode baca saja — settings & kredensial tersembunyi.
+          <div class="alert alert-secondary border-0 mt-3 mb-0 small py-2">
+            <i class="bi bi-lock-fill me-1"></i>Mode baca saja.
           </div>
         <?php endif; ?>
       </div>
